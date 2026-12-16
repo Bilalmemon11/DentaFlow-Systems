@@ -95,12 +95,16 @@ export function ChatWidget({
           })
           .join("");
 
+        const fallbackMsg = isAr
+          ? "عذراً، واجهنا مشكلة مؤقتة في الاتصال. يمكنك الحجز مباشرة عبر زر احجز موعدك."
+          : "Sorry, there was a temporary AI connection issue. You can book directly using the Book Appointment button.";
+
         setMessages((prev) => [
           ...prev,
           {
             id: `a-${Date.now()}`,
             role: "assistant",
-            content: textLines || raw || "Done!",
+            content: textLines.trim() || fallbackMsg,
           },
         ]);
       }
