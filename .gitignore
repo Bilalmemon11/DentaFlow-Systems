@@ -33,3 +33,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# screenshots (keep local only)
+Screen shorts/
+screenshots/
+*.png
+*.jpg
+*.jpeg
+
