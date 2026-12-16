@@ -22,8 +22,14 @@ import {
   X,
 } from "lucide-react";
 import { ALL_CLINIC_PRESETS } from "@/config/clinic.config";
-import type { ClinicPreset } from "@/config/types";
+import type { ClinicPreset, ClinicSlug } from "@/config/types";
 import { WalkInModal } from "./WalkInModal";
+
+export interface AdminSession {
+  role: "super_admin" | "clinic_admin";
+  allowedClinic: ClinicSlug | null;
+  email: string;
+}
 
 interface AdminShellProps {
   clinic: ClinicPreset;
@@ -33,6 +39,8 @@ interface AdminShellProps {
   onSearchChange?: (q: string) => void;
   onRefresh?: () => void;
 }
+
+const SESSION_KEY = "dentaflow_admin_session";
 
 export function AdminShell({
   clinic,
@@ -48,32 +56,88 @@ export function AdminShell({
   const searchParams = useSearchParams();
   const isAr = locale === "ar";
 
-  const [authed, setAuthed] = useState<boolean>(false);
+  const [session, setSession] = useState<AdminSession | null>(null);
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [authError, setAuthError] = useState("");
+  const [submitting, setSubmitting] = useState(false);
   const [walkInOpen, setWalkInOpen] = useState(false);
   const [mobileSidebarOpen, setMobileSidebarOpen] = useState(false);
 
   useEffect(() => {
-    const flag = sessionStorage.getItem("dentaflow_demo_admin");
-    setAuthed(flag === "1");
-    setCheckingAuth(false);
+    try {
+      const raw = sessionStorage.getItem(SESSION_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as AdminSession;
+        if (parsed && (parsed.role === "super_admin" || parsed.role === "clinic_admin")) {
+          setSession(parsed);
+        }
+      }
+    } catch {
+      sessionStorage.removeItem(SESSION_KEY);
+    } finally {
+      setCheckingAuth(false);
+    }
   }, []);
 
-  const handleDemoLogin = () => {
-    sessionStorage.setItem("dentaflow_demo_admin", "1");
-    setAuthed(true);
+  // Enforce clinic isolation for clinic_admin users
+  useEffect(() => {
+    if (!session || session.role !== "clinic_admin" || !session.allowedClinic) return;
+    if (pathname.endsWith("/dashboard/settings")) {
+      router.replace(`/${locale}/dashboard?clinic=${session.allowedClinic}`);
+      return;
+    }
+    if (clinic.slug !== session.allowedClinic) {
+      router.replace(`${pathname}?clinic=${session.allowedClinic}`);
+    }
+  }, [session, clinic.slug, pathname, locale, router]);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setAuthError("");
+    setSubmitting(true);
+    try {
+      const res = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok || !data.session) {
+        setAuthError(data.error || "Invalid email or password.");
+        return;
+      }
+      const nextSession = data.session as AdminSession;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify(nextSession));
+      setSession(nextSession);
+
+      if (
+        nextSession.role === "clinic_admin" &&
+        nextSession.allowedClinic &&
+        clinic.slug !== nextSession.allowedClinic
+      ) {
+        router.replace(`/${locale}/dashboard?clinic=${nextSession.allowedClinic}`);
+      }
+    } catch {
+      setAuthError("Unable to sign in. Please try again.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   const handleSignOut = () => {
-    sessionStorage.removeItem("dentaflow_demo_admin");
-    setAuthed(false);
+    sessionStorage.removeItem(SESSION_KEY);
+    setSession(null);
+    setEmail("");
+    setPassword("");
   };
 
+  const isSuperAdmin = session?.role === "super_admin";
   const clinicQuery = `?clinic=${clinic.slug}`;
 
   const switchClinic = (slug: string) => {
+    if (!isSuperAdmin) return;
     setMobileSidebarOpen(false);
     router.push(`${pathname}?clinic=${slug}`);
   };
@@ -95,7 +159,7 @@ export function AdminShell({
     );
   }
 
-  if (!authed) {
+  if (!session) {
     return (
       <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC] p-4">
         <div className="w-full max-w-md rounded-xl border border-[#E2E8F0] bg-white p-8 shadow-floating">
@@ -115,22 +179,17 @@ export function AdminShell({
 
           <p className="mt-4 text-sm text-[#475569]">{t("login.subtitle")}</p>
 
-          <form
-            onSubmit={(e) => {
-              e.preventDefault();
-              handleDemoLogin();
-            }}
-            className="mt-6 space-y-4"
-          >
+          <form onSubmit={handleLogin} className="mt-6 space-y-4">
             <div>
               <label className="block text-xs font-semibold text-[#475569]">
                 {t("login.email")}
               </label>
               <input
                 type="email"
+                required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="admin@dentaflow.sa"
+                placeholder="clinic@dentaflow.sa"
                 className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
               />
             </div>
@@ -140,51 +199,56 @@ export function AdminShell({
               </label>
               <input
                 type="password"
+                required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••"
                 className="mt-1 w-full rounded-md border border-[#CBD5E1] px-3.5 py-2.5 text-sm focus:border-[#0D9488] focus:outline-none"
               />
             </div>
+
+            {authError && (
+              <p className="rounded-md bg-[#FEF2F2] px-3 py-2 text-xs font-medium text-[#BA1A1A]">
+                {authError}
+              </p>
+            )}
+
             <button
               type="submit"
-              className="w-full rounded-md bg-[#0F172A] py-2.5 text-sm font-semibold text-white transition hover:bg-[#1E293B]"
+              disabled={submitting}
+              className="w-full rounded-md bg-[#00685F] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0D9488] disabled:opacity-60"
             >
-              {t("login.signIn")}
+              {submitting ? "..." : t("login.signIn")}
             </button>
           </form>
-
-          <div className="my-5 flex items-center gap-3">
-            <div className="h-px flex-1 bg-[#E2E8F0]" />
-            <span className="text-xs font-medium text-[#64748B]">
-              {t("login.demoDivider")}
-            </span>
-            <div className="h-px flex-1 bg-[#E2E8F0]" />
-          </div>
-
-          <button
-            type="button"
-            onClick={handleDemoLogin}
-            className="w-full rounded-md bg-[#00685F] py-3 text-sm font-semibold text-white shadow-sm transition hover:bg-[#0D9488]"
-          >
-            {t("login.demoButton")}
-          </button>
-          <p className="mt-2 text-center text-xs text-[#64748B]">
-            {t("login.demoHint")}
-          </p>
         </div>
       </div>
     );
   }
 
-  const navItems = [
-    { href: `/${locale}/dashboard`, label: t("nav.overview"), icon: LayoutDashboard },
-    { href: `/${locale}/dashboard/funnel`, label: t("nav.funnel"), icon: Kanban },
-    { href: `/${locale}/dashboard/appointments`, label: t("nav.appointments"), icon: CalendarDays },
-    { href: `/${locale}/dashboard/patients`, label: t("nav.patients"), icon: Users },
-    { href: `/${locale}/dashboard/recalls`, label: t("nav.recalls"), icon: BellRing },
-    { href: `/${locale}/dashboard/settings`, label: t("nav.settings"), icon: Settings },
+  // Prevent flashing wrong clinic while redirect runs
+  if (
+    session.role === "clinic_admin" &&
+    session.allowedClinic &&
+    clinic.slug !== session.allowedClinic
+  ) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F8FAFC]">
+        <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#0D9488] border-t-transparent" />
+      </div>
+    );
+  }
+
+  const allNavItems = [
+    { href: `/${locale}/dashboard`, label: t("nav.overview"), icon: LayoutDashboard, superOnly: false },
+    { href: `/${locale}/dashboard/funnel`, label: t("nav.funnel"), icon: Kanban, superOnly: false },
+    { href: `/${locale}/dashboard/appointments`, label: t("nav.appointments"), icon: CalendarDays, superOnly: false },
+    { href: `/${locale}/dashboard/patients`, label: t("nav.patients"), icon: Users, superOnly: false },
+    { href: `/${locale}/dashboard/recalls`, label: t("nav.recalls"), icon: BellRing, superOnly: false },
+    { href: `/${locale}/dashboard/settings`, label: t("nav.settings"), icon: Settings, superOnly: true },
   ];
+
+  const navItems = allNavItems.filter((item) => !item.superOnly || isSuperAdmin);
 
   const SidebarContent = (
     <>
@@ -214,18 +278,29 @@ export function AdminShell({
             </button>
           </div>
 
-          {/* Multi-Clinic Tenant Selector */}
-          <select
-            value={clinic.slug}
-            onChange={(e) => switchClinic(e.target.value)}
-            className="mt-4 w-full rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
-          >
-            {ALL_CLINIC_PRESETS.map((c) => (
-              <option key={c.slug} value={c.slug}>
-                {isAr ? c.shortName.ar : c.shortName.en} ({isAr ? c.district.ar : c.district.en})
-              </option>
-            ))}
-          </select>
+          {/* Super Admin sees Multi-Clinic Selector; Clinic Admin sees only their own Clinic Badge */}
+          {isSuperAdmin ? (
+            <select
+              value={clinic.slug}
+              onChange={(e) => switchClinic(e.target.value)}
+              className="mt-4 w-full rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2 text-xs font-semibold text-[#0F172A] focus:border-[#0D9488] focus:outline-none"
+            >
+              {ALL_CLINIC_PRESETS.map((c) => (
+                <option key={c.slug} value={c.slug}>
+                  {isAr ? c.shortName.ar : c.shortName.en} ({isAr ? c.district.ar : c.district.en})
+                </option>
+              ))}
+            </select>
+          ) : (
+            <div className="mt-4 rounded-md border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2">
+              <p className="text-xs font-bold text-[#0F172A]">
+                {isAr ? clinic.shortName.ar : clinic.shortName.en}
+              </p>
+              <p className="text-[11px] text-[#0D9488]">
+                {isAr ? clinic.district.ar : clinic.district.en}
+              </p>
+            </div>
+          )}
         </div>
 
         <nav className="space-y-1 p-3">
