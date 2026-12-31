@@ -1,0 +1,600 @@
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DentaFlow AI — Admin &amp; Booking Funnel</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'rating-amber': '#F59E0B',
+        'whatsapp-green': '#16A34A',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F4F0',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#3F6560',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D0F9F2',
+        'light-on-secondary-container': '#00201D',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-surface': '#F8FAFC',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F9',
+        'light-surface-container': '#E2E8F0',
+        'light-surface-container-high': '#CBD5E1',
+        'light-on-surface': '#0F172A',
+        'light-on-surface-variant': '#475569',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#6BD8CB',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#005049',
+        'dark-on-primary-container': '#B3FFF3',
+        'dark-secondary': '#A6CFC8',
+        'dark-on-secondary': '#0E3632',
+        'dark-secondary-container': '#274D48',
+        'dark-on-secondary-container': '#D0F9F2',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-surface': '#0B1326',
+        'dark-surface-container-lowest': '#060E20',
+        'dark-surface-container-low': '#131B2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#334155',
+        'dark-on-surface': '#F8FAFC',
+        'dark-on-surface-variant': '#CBD5E1',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#334155',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Red Hat Display"', 'sans-serif'],
+        'headline': ['"Red Hat Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['48px', { lineHeight: '56px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'arabic-body': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700&amp;family=Instrument+Sans:wght@400;500;600;700&amp;family=Red+Hat+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div class="min-h-[1024px] flex bg-light-surface" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- 1. Fixed Left Sidebar Navigation -->
+    <aside aria-label="Admin Navigation" class="w-64 shrink-0 bg-light-surface-container-lowest border-r border-light-outline-variant hidden lg:flex flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand + Clinic Selector -->
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm px-2">
+            <span class="w-9 h-9 rounded-md bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">dentistry</span>
+            </span>
+            <div class="flex flex-col">
+              <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface leading-none">DentaFlow AI</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant mt-1 leading-none">Clinic OS • Riyadh</span>
+            </div>
+          </div>
+
+          <!-- Clinic Selector -->
+          <button type="button" class="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal transition-colors duration-state-change text-left">
+            <div class="flex flex-col min-w-0">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface truncate">Alpha Dental — Al Muruj</span>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant truncate">Olaya St, Riyadh</span>
+            </div>
+            <span class="material-symbols-outlined text-title-md text-light-outline shrink-0" aria-hidden="true">unfold_more</span>
+          </button>
+        </div>
+
+        <!-- Sidebar Links -->
+        <nav class="flex flex-col gap-1">
+          <a href="#overview" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">dashboard</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Overview</span>
+          </a>
+          <a href="#funnel" aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-md bg-light-primary-container text-light-on-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-brand-teal" aria-hidden="true">view_kanban</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Booking Funnel</span>
+          </a>
+          <a href="#appointments" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">calendar_month</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Appointments</span>
+          </a>
+          <a href="#crm" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">group</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Patient CRM</span>
+          </a>
+          <a href="#recalls" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications_active</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Recalls &amp; Reminders</span>
+          </a>
+          <a href="#settings" class="flex items-center gap-3 px-3 py-2.5 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low hover:text-light-on-surface transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">settings</span>
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Clinic Settings</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Bottom: View Public Site Link -->
+      <div class="pt-gutter-md border-t border-light-outline-variant">
+        <a href="../alpha-dental-landing/AlphaDentalLanding.html" class="flex items-center justify-between px-3 py-2.5 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant hover:border-brand-teal transition-colors duration-state-change">
+          <span class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-title-md text-brand-teal" aria-hidden="true">public</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">View Public Site</span>
+          </span>
+          <span class="material-symbols-outlined text-body-md text-light-outline" aria-hidden="true">open_in_new</span>
+        </a>
+      </div>
+    </aside>
+
+    <!-- Main Workspace Column -->
+    <div class="flex-1 min-w-0 flex flex-col">
+
+      <!-- 2. Top Header Bar -->
+      <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-md">
+        <!-- Global Patient Search -->
+        <div class="flex-1 max-w-md relative">
+          <span class="material-symbols-outlined text-title-md text-light-outline absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="patient-search" type="search" oninput="filterPatients(this.value)" placeholder="Search name or +966..." class="w-full rounded-md border border-light-outline-variant bg-light-surface pl-10 pr-3 py-2 font-body text-body-sm text-light-on-surface placeholder:text-light-outline focus:border-brand-teal focus:outline-none focus:ring-1 focus:ring-brand-teal">
+        </div>
+
+        <!-- Right Controls: EN/AR Switch + New Walk-In Booking -->
+        <div class="flex items-center gap-2 sm:gap-gutter-sm shrink-0">
+          <!-- COMPONENT: chip-with-icon -->
+          <button data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" onclick="toggleAdminLang(this)" class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full bg-light-surface-container-low text-light-on-surface border border-light-outline-variant hover:border-brand-teal transition-colors duration-state-change shrink-0">
+            <span class="hidden sm:inline-block material-symbols-outlined text-body-md text-brand-teal" aria-hidden="true">translate</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">EN / AR</span>
+          </button>
+
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" onclick="addWalkInLead()" class="inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-teal transition-colors duration-state-change shadow-sm shrink-0">
+            <span data-design-text-token="label-sm">+ New Walk-In Booking</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Dashboard Content -->
+      <main class="p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-lg">
+
+        <!-- 3. Top Row of 4 KPI Metric Cards -->
+        <section id="overview" aria-label="Key Clinic Metrics" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+
+          <!-- KPI 1: Today's Appointments -->
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Today&#39;s Appointments</span>
+              <span class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_available</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">18</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">+3 vs avg</span>
+            </div>
+          </article>
+
+          <!-- KPI 2: AI Chatbot Conversions -->
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">AI Chatbot Conversions</span>
+              <span class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">smart_toy</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">9 this week</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">+34%</span>
+            </div>
+          </article>
+
+          <!-- KPI 3: No-Show Rate -->
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">No-Show Rate</span>
+              <span class="w-8 h-8 rounded-md bg-light-primary-container text-light-primary flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person_check</span>
+              </span>
+            </div>
+            <div class="flex items-baseline justify-between gap-2">
+              <span data-design-text-token="headline-lg" class="font-headline text-headline-lg-mobile text-light-on-surface tabular-nums">4.2%</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm tabular-nums">-1.8%</span>
+            </div>
+          </article>
+
+          <!-- KPI 4: Pending 6-Month Recalls -->
+          <article class="bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-gutter-md shadow-sm flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface-variant">Pending 6-Month Recalls</span>
+              <span class="w-8 h-8 rounded-md bg-rating-amber/15 text-light-on-surface flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-title-md text-rating-amber" aria-hidden="true">schedule_send</span>
+              </span>
+            </div>
+            <div class="flex flex-wrap items-baseline justify-between gap-1.5">
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface tabular-nums">42 Patients</span>
+              <span data-design-text-token="label-sm" class="px-2.5 py-0.5 rounded-full bg-rating-amber/15 text-light-on-surface border border-rating-amber/40 font-label text-label-sm tabular-nums">12,600 SAR Est.</span>
+            </div>
+          </article>
+
+        </section>
+
+        <!-- 4. 5-Column Horizontal Kanban Booking Funnel Pipeline -->
+        <section id="funnel" aria-label="Patient Booking Funnel Pipeline" class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div>
+              <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-surface">Patient Booking Funnel</h1>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Live WhatsApp, AI Concierge, and Walk-In patient stages at Al Muruj Branch</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <span data-design-text-token="label-sm" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">AI Auto-Reminders Active</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-5 gap-3 items-start">
+
+            <!-- Column 1: New AI / Web Lead -->
+            <div data-col="0" class="kanban-col rounded-lg bg-light-surface-container-low border border-light-outline-variant p-2.5 flex flex-col gap-2.5">
+              <header class="flex items-center justify-between px-1 py-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">New AI / Web Lead</span>
+                <span class="col-count px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">2</span>
+              </header>
+              <div class="col-cards flex flex-col gap-2.5">
+                <!-- Card 1A -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Abdullah Al-Otaibi</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 55 482 1904</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Dental Implants</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5:00 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+
+                <!-- Card 1B -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Noura Al-Qahtani</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 50 913 7721</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">EN</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Hollywood Smile</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">5:30 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+              </div>
+            </div>
+
+            <!-- Column 2: Appointment Booked -->
+            <div data-col="1" class="kanban-col rounded-lg bg-light-surface-container-low border border-light-outline-variant p-2.5 flex flex-col gap-2.5">
+              <header class="flex items-center justify-between px-1 py-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Appointment Booked</span>
+                <span class="col-count px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">2</span>
+              </header>
+              <div class="col-cards flex flex-col gap-2.5">
+                <!-- Card 2A -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Fahad Al-Harbi</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 54 320 8845</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Invisalign</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6:00 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+
+                <!-- Card 2B -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Reem Al-Dosari</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 56 771 0432</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">EN</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Laser Whitening</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">6:30 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+              </div>
+            </div>
+
+            <!-- Column 3: 24h Reminder Sent -->
+            <div data-col="2" class="kanban-col rounded-lg bg-light-surface-container-low border border-light-outline-variant p-2.5 flex flex-col gap-2.5">
+              <header class="flex items-center justify-between px-1 py-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">24h Reminder Sent</span>
+                <span class="col-count px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">2</span>
+              </header>
+              <div class="col-cards flex flex-col gap-2.5">
+                <!-- Card 3A -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Khalid Al-Mutairi</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 53 609 4128</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Root Canal</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">7:00 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+
+                <!-- Card 3B -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Sara Al-Zahrani</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 59 245 6610</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Pediatric Care</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">7:30 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+              </div>
+            </div>
+
+            <!-- Column 4: Completed Visit -->
+            <div data-col="3" class="kanban-col rounded-lg bg-light-surface-container-low border border-light-outline-variant p-2.5 flex flex-col gap-2.5">
+              <header class="flex items-center justify-between px-1 py-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Completed Visit</span>
+                <span class="col-count px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">2</span>
+              </header>
+              <div class="col-cards flex flex-col gap-2.5">
+                <!-- Card 4A -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Omar Al-Ghamdi</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 50 812 3390</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">EN</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Veneers Prep</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">3:30 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+
+                <!-- Card 4B -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Lama Al-Shammari</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 55 190 4482</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">3D Scan</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">4:00 PM</span>
+                  </div>
+                  <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+              </div>
+            </div>
+
+            <!-- Column 5: Due for 6-Mo Recall -->
+            <div data-col="4" class="kanban-col rounded-lg bg-light-surface-container-low border border-light-outline-variant p-2.5 flex flex-col gap-2.5">
+              <header class="flex items-center justify-between px-1 py-0.5">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm text-light-on-surface">Due for 6-Mo Recall</span>
+                <span class="col-count px-2 py-0.5 rounded-full bg-light-surface-container-lowest border border-light-outline-variant font-label text-label-sm text-light-on-surface-variant tabular-nums">2</span>
+              </header>
+              <div class="col-cards flex flex-col gap-2.5">
+                <!-- Card 5A -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Yasser Al-Subaie</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 58 402 9173</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-rating-amber/15 text-light-on-surface border border-rating-amber/40 font-label text-label-sm">6-Mo Hygiene</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Due Today</span>
+                  </div>
+                  <button type="button" onclick="sendRecallPing(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+
+                <!-- Card 5B -->
+                <article class="kanban-card bg-light-surface-container-lowest rounded-lg border border-light-outline-variant p-3 shadow-sm flex flex-col gap-2">
+                  <div class="flex items-start justify-between gap-1.5">
+                    <div class="min-w-0">
+                      <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Maha Al-Anazi</h3>
+                      <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 50 663 2819</p>
+                    </div>
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">EN</span>
+                  </div>
+                  <div class="flex flex-wrap items-center justify-between gap-1.5">
+                    <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-rating-amber/15 text-light-on-surface border border-rating-amber/40 font-label text-label-sm">Implant Check</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Due 2d</span>
+                  </div>
+                  <button type="button" onclick="sendRecallPing(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-sm hover:opacity-95 transition-colors duration-state-change">
+                    Move Next -&gt;
+                  </button>
+                </article>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+
+  </div>
+
+  <script>
+    function updateCounts() {
+      document.querySelectorAll('.kanban-col').forEach(col => {
+        const count = col.querySelectorAll('.kanban-card').length;
+        col.querySelector('.col-count').textContent = count;
+      });
+    }
+
+    function moveNext(btn) {
+      const card = btn.closest('.kanban-card');
+      const currentCol = btn.closest('.kanban-col');
+      const nextIndex = parseInt(currentCol.getAttribute('data-col'), 10) + 1;
+      const nextCol = document.querySelector(`.kanban-col[data-col="${nextIndex}"] .col-cards`);
+      if (nextCol) {
+        nextCol.prepend(card);
+        updateCounts();
+      }
+    }
+
+    function sendRecallPing(btn) {
+      btn.textContent = 'Recall Sent ✓';
+      btn.disabled = true;
+    }
+
+    function filterPatients(query) {
+      const q = query.trim().toLowerCase();
+      document.querySelectorAll('.kanban-card').forEach(card => {
+        const text = card.textContent.toLowerCase();
+        card.style.display = text.includes(q) ? '' : 'none';
+      });
+    }
+
+    function toggleAdminLang(btn) {
+      const span = btn.querySelector('span[data-design-text-token]');
+      span.textContent = span.textContent === 'EN / AR' ? 'AR / EN' : 'EN / AR';
+    }
+
+    function addWalkInLead() {
+      const col0 = document.querySelector('.kanban-col[data-col="0"] .col-cards');
+      const card = document.createElement('article');
+      card.className = 'kanban-card bg-light-surface-container-lowest rounded-lg border border-brand-teal p-3 shadow-sm flex flex-col gap-2';
+      card.innerHTML = `
+        <div class="flex items-start justify-between gap-1.5">
+          <div class="min-w-0">
+            <h3 data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface truncate">Walk-In Patient</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">+966 55 001 2345</p>
+          </div>
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-surface-container-low text-light-on-surface font-label text-label-sm shrink-0">AR</span>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-1.5">
+          <span data-design-text-token="label-sm" class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-sm">Consultation</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant tabular-nums">Now</span>
+        </div>
+        <button type="button" onclick="moveNext(this)" class="w-full mt-1 py-1.5 px-2.5 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-teal hover:text-light-primary font-label text-label-sm text-light-on-surface transition-colors duration-state-change">
+          Move Next -&gt;
+        </button>
+      `;
+      col0.prepend(card);
+      updateCounts();
+    }
+  </script>
+
+
+</body></html>

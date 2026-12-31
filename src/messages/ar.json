@@ -1,0 +1,144 @@
+{
+  "nav": {
+    "treatments": "العلاجات",
+    "doctors": "الأطباء",
+    "about": "من نحن",
+    "reviews": "آراء العملاء",
+    "gallery": "معرض الصور",
+    "contactUs": "تواصل معنا",
+    "adminPortal": "لوحة التحكم",
+    "bookAppointment": "احجز موعدك",
+    "switchLang": "English",
+    "whatsappEmergency": "واتساب العيادة"
+  },
+  "hero": {
+    "ratingBadge": "تقييم قوقل",
+    "reviews": "تقييم",
+    "bookNow": "احجز موعدك الآن",
+    "askAi": "اسأل المساعد الذكي",
+    "availabilityTitle": "المواعيد المتاحة اليوم",
+    "availabilityLive": "متاح للحجز الفوري",
+    "nextOpen": "أقرب موعد",
+    "instantConfirm": "تأكيد فوري عبر الواتساب والرسائل",
+    "acceptedInsurance": "نقبل تأمين بوبا والتعاونية وميدغلف"
+  },
+  "treatments": {
+    "badge": "التميز الطبي",
+    "title": "العلاجات التخصصية للأسنان",
+    "subtitle": "أسعار واضحة بالريال السعودي مع تشخيص رقمي ثلاثي الأبعاد ورعاية طبية متخصصة.",
+    "startingFrom": "تبدأ من",
+    "bookTreatment": "احجز",
+    "askAi": "اسأل AI",
+    "duration": "{mins} دقيقة"
+  },
+  "doctors": {
+    "badge": "نخبة أطباء الرياض",
+    "title": "تعرّف على استشاريينا في الرياض",
+    "subtitle": "استشاريون حاصلون على البورد السعودي والزمالات الدولية ويتحدثون العربية والإنجليزية.",
+    "experience": "+{years} سنة خبرة",
+    "bookWithDoctor": "احجز مع الطبيب"
+  },
+  "insurance": {
+    "title": "شركات التأمين الطبي المعتمدة في السعودية",
+    "subtitle": "موافقة فورية وفحص مباشر للأهلية في الاستقبال"
+  },
+  "footer": {
+    "quickLinks": "روابط سريعة",
+    "services": "أبرز العلاجات",
+    "hours": "ساعات العمل",
+    "contact": "التواصل المباشر",
+    "address": "موقع العيادة",
+    "followUs": "تابعنا على",
+    "fridayClosed": "الجمعة: مغلق",
+    "rights": "جميع الحقوق محفوظة.",
+    "poweredBy": "مدعوم بواسطة DentaFlow AI — باقة عيادات الرياض"
+  },
+  "booking": {
+    "title": "حجز موعد جديد",
+    "subtitle": "أكمل الحجز خلال ٣٠ ثانية — تأكيد فوري",
+    "step1": "العلاج",
+    "step2": "الطبيب",
+    "step3": "التاريخ والوقت",
+    "step4": "البيانات",
+    "selectService": "اختر العلاج المطلوب",
+    "selectDoctor": "اختر الطبيب أو أول طبيب متاح",
+    "firstAvailable": "أول طبيب متاح",
+    "firstAvailableDesc": "أسرع موعد متاح مع أحد استشاريينا المختصين",
+    "selectDateTime": "اختر التاريخ والوقت المتاح",
+    "availableSlots": "المواعيد المتاحة",
+    "noSlots": "لا توجد مواعيد متاحة لهذا اليوم. يرجى اختيار يوم آخر.",
+    "booked": "محجوز",
+    "patientDetails": "بيانات المريض",
+    "fullName": "الاسم الكامل",
+    "fullNamePlaceholder": "مثال: عبدالله العتيبي",
+    "phoneKsa": "رقم الجوال السعودي",
+    "phonePlaceholder": "5X XXX XXXX",
+    "phoneError": "يرجى إدخال رقم جوال سعودي صحيح (+966 5X XXX XXXX)",
+    "nameError": "يرجى إدخال الاسم الكامل",
+    "preferredLang": "لغة التأكيد المفضلة",
+    "confirmBooking": "تأكيد الحجز",
+    "confirming": "جاري التأكيد...",
+    "back": "السابق",
+    "next": "متابعة",
+    "summary": "ملخص الحجز",
+    "clinicLabel": "العيادة",
+    "serviceLabel": "العلاج",
+    "doctorLabel": "الطبيب",
+    "dateLabel": "التاريخ",
+    "timeLabel": "الوقت",
+    "priceLabel": "السعر يبدأ من",
+    "confirmedTitle": "تم تأكيد موعدك بنجاح!",
+    "confirmedSubtitle": "تم إصدار رقم مرجعي لحجزك وحفظه في النظام.",
+    "bookingRef": "رقم الحجز المرجعي",
+    "sendWhatsapp": "إرسال التأكيد عبر واتساب",
+    "bookAnother": "حجز موعد آخر",
+    "close": "إغلاق"
+  },
+  "chatbot": {
+    "title": "مساعد DentaFlow الذكي",
+    "subtitle": "متصل الآن • يرد بالعربية والإنجليزية",
+    "welcome": "مرحباً بك! 👋 أنا المساعد الذكي لحجز المواعيد في {clinicName}. اسألني عن العلاجات، الأسعار بالريال، التأمين، أو احجز موعدك في ثوانٍ.",
+    "placeholder": "اكتب رسالتك بالعربية أو الإنجليزية...",
+    "send": "إرسال",
+    "quickChips": [
+      "ما هي المواعيد المتاحة اليوم؟",
+      "كم أسعار زراعة الأسنان وابتسامة هوليوود؟",
+      "هل تقبلون تأمين بوبا التعاونية؟",
+      "Book a teeth whitening slot tomorrow"
+    ],
+    "bookSlot": "احجز {time}"
+  },
+  "admin": {
+    "brand": "DentaFlow AI",
+    "crmSubtitle": "إدارة المرضى والمتابعة",
+    "viewPublicSite": "عرض الموقع العام",
+    "searchPlaceholder": "ابحث باسم المريض أو رقم +966...",
+    "newWalkIn": "حجز حضوري",
+    "logout": "تسجيل الخروج",
+    "nav": {
+      "overview": "نظرة عامة",
+      "funnel": "مسار الحجوزات",
+      "appointments": "جدول الأطباء",
+      "patients": "ملفات المرضى",
+      "recalls": "التذكير والمتابعة",
+      "settings": "إعدادات الهوية"
+    },
+    "login": {
+      "title": "بوابة إدارة العيادة",
+      "subtitle": "سجّل الدخول لإدارة المواعيد، محادثات الذكاء الاصطناعي، ملفات المرضى، ومتابعة ٦ أشهر.",
+      "email": "البريد الإلكتروني",
+      "password": "كلمة المرور",
+      "signIn": "تسجيل الدخول",
+      "demoDivider": "أو تجربة فورية للعرض",
+      "demoButton": "دخول تجريبي بنقرة واحدة",
+      "demoHint": "يعرض بيانات عيادات الرياض التجريبية فوراً."
+    },
+    "kpis": {
+      "todayAppointments": "مواعيد اليوم",
+      "aiConversions": "حجوزات الذكاء الاصطناعي",
+      "noShowRate": "نسبة عدم الحضور",
+      "pendingRecalls": "متابعة ٦ أشهر",
+      "pipelineRevenue": "العائد المتوقع"
+    }
+  }
+}

@@ -1,0 +1,144 @@
+{
+  "nav": {
+    "treatments": "Treatments",
+    "doctors": "Doctors",
+    "about": "About",
+    "reviews": "Reviews",
+    "gallery": "Gallery",
+    "contactUs": "Contact Us",
+    "adminPortal": "Admin Portal",
+    "bookAppointment": "Book Appointment",
+    "switchLang": "العربية",
+    "whatsappEmergency": "WhatsApp Clinic"
+  },
+  "hero": {
+    "ratingBadge": "Google Rating",
+    "reviews": "reviews",
+    "bookNow": "Book Appointment Now",
+    "askAi": "Ask AI Assistant",
+    "availabilityTitle": "Today's Evening Slots",
+    "availabilityLive": "Live Availability",
+    "nextOpen": "Next Open",
+    "instantConfirm": "Instant WhatsApp & SMS Confirmation",
+    "acceptedInsurance": "Bupa, Tawuniya & Medgulf Accepted"
+  },
+  "treatments": {
+    "badge": "Clinical Excellence",
+    "title": "Specialized Dental Treatments",
+    "subtitle": "Transparent Saudi Riyal (SAR) pricing with digital 3D diagnostics and gentle, specialist-led care.",
+    "startingFrom": "Starting from",
+    "bookTreatment": "Book",
+    "askAi": "Ask AI",
+    "duration": "{mins} mins"
+  },
+  "doctors": {
+    "badge": "Riyadh Specialists",
+    "title": "Meet Our Riyadh Consultants",
+    "subtitle": "Saudi Board & international fellowship-trained consultants speaking Arabic and English.",
+    "experience": "{years}+ yrs exp",
+    "bookWithDoctor": "Book with Doctor"
+  },
+  "insurance": {
+    "title": "Accepted Saudi Health Insurance Providers",
+    "subtitle": "Direct insurance approval & instant eligibility check at reception"
+  },
+  "footer": {
+    "quickLinks": "Quick Links",
+    "services": "Popular Treatments",
+    "hours": "Working Hours",
+    "contact": "Direct Contact",
+    "address": "Clinic Location",
+    "followUs": "Follow Us",
+    "fridayClosed": "Friday: Closed",
+    "rights": "All rights reserved.",
+    "poweredBy": "Powered by DentaFlow AI — Riyadh Clinic Suite"
+  },
+  "booking": {
+    "title": "Book Your Appointment",
+    "subtitle": "Complete in 30 seconds — instant confirmation",
+    "step1": "Service",
+    "step2": "Doctor",
+    "step3": "Date & Time",
+    "step4": "Details",
+    "selectService": "Select Dental Treatment",
+    "selectDoctor": "Choose Specialist or First Available",
+    "firstAvailable": "First Available Specialist",
+    "firstAvailableDesc": "Fastest open slot with any qualified consultant",
+    "selectDateTime": "Select Date & Evening Slot",
+    "availableSlots": "Available Slots",
+    "noSlots": "No open slots for this date. Please choose another day.",
+    "booked": "Booked",
+    "patientDetails": "Patient Details",
+    "fullName": "Full Name",
+    "fullNamePlaceholder": "e.g. Abdullah Al-Otaibi",
+    "phoneKsa": "Saudi Mobile Number",
+    "phonePlaceholder": "5X XXX XXXX",
+    "phoneError": "Please enter a valid Saudi mobile number (+966 5X XXX XXXX)",
+    "nameError": "Please enter your full name",
+    "preferredLang": "Preferred Confirmation Language",
+    "confirmBooking": "Confirm Booking",
+    "confirming": "Confirming...",
+    "back": "Back",
+    "next": "Continue",
+    "summary": "Booking Summary",
+    "clinicLabel": "Clinic",
+    "serviceLabel": "Treatment",
+    "doctorLabel": "Doctor",
+    "dateLabel": "Date",
+    "timeLabel": "Time",
+    "priceLabel": "Starting Price",
+    "confirmedTitle": "Appointment Confirmed!",
+    "confirmedSubtitle": "Your booking reference has been generated and saved.",
+    "bookingRef": "Booking Reference",
+    "sendWhatsapp": "Send Confirmation via WhatsApp",
+    "bookAnother": "Book Another Appointment",
+    "close": "Close"
+  },
+  "chatbot": {
+    "title": "DentaFlow AI Assistant",
+    "subtitle": "Online • Replies in English & العربية",
+    "welcome": "Marhaba! 👋 I'm the AI booking assistant for {clinicName}. Ask me about treatments, SAR prices, insurance, or book an appointment in seconds.",
+    "placeholder": "Ask in English or Arabic...",
+    "send": "Send",
+    "quickChips": [
+      "What are today's available slots?",
+      "Implants & Veneers prices in SAR?",
+      "Do you accept Bupa Arabia?",
+      "احجز لي موعد تنظيف أسنان اليوم"
+    ],
+    "bookSlot": "Book {time}"
+  },
+  "admin": {
+    "brand": "DentaFlow AI",
+    "crmSubtitle": "Clinic CRM & Recall",
+    "viewPublicSite": "View Public Site",
+    "searchPlaceholder": "Search patient name or +966 phone...",
+    "newWalkIn": "New Walk-In",
+    "logout": "Sign Out",
+    "nav": {
+      "overview": "Overview",
+      "funnel": "Booking Funnel",
+      "appointments": "Doctor Schedule",
+      "patients": "Patient CRM",
+      "recalls": "Reminders & Recalls",
+      "settings": "White-Label Config"
+    },
+    "login": {
+      "title": "Clinic Admin Portal",
+      "subtitle": "Sign in to manage appointments, AI leads, patient CRM, and 6-month recalls.",
+      "email": "Admin Email",
+      "password": "Password",
+      "signIn": "Sign In",
+      "demoDivider": "Or instant walkthrough",
+      "demoButton": "1-Click Demo Admin Login",
+      "demoHint": "Loads live Riyadh clinic data with zero setup."
+    },
+    "kpis": {
+      "todayAppointments": "Today's Appointments",
+      "aiConversions": "AI Bot Conversions",
+      "noShowRate": "No-Show Rate",
+      "pendingRecalls": "Pending 6-Mo Recalls",
+      "pipelineRevenue": "Pipeline Revenue"
+    }
+  }
+}
